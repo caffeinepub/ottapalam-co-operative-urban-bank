@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Ottapalam Bank Palette — OKLCH raw L C H */
+    /* Deep Maroon #6B0F1A → oklch(0.28 0.12 15) */
+    --bank-maroon: 0.28 0.12 15;
+    /* Dark Maroon (darker shade) #4A0A12 → oklch(0.21 0.10 15) */
+    --bank-maroon-dark: 0.21 0.10 15;
+    /* Light Maroon hover #8A1525 → oklch(0.35 0.13 15) */
+    --bank-maroon-light: 0.35 0.13 15;
+    /* Gold #C9A94D → oklch(0.73 0.12 75) */
+    --bank-gold: 0.73 0.12 75;
+    /* Light Gold #E8D08A → oklch(0.87 0.09 80) */
+    --bank-gold-light: 0.87 0.09 80;
+    /* Dark Gold #9E7B28 → oklch(0.55 0.11 72) */
+    --bank-gold-dark: 0.55 0.11 72;
+    /* Neutral Gray */
+    --bank-gray: 0.96 0 0;
+    --bank-gray-mid: 0.88 0 0;
+    --bank-gray-text: 0.42 0 0;
+
+    /* shadcn semantic tokens mapped to bank palette */
+    --background: 1 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0 0;
+    --primary: 0.28 0.12 15;
+    --primary-foreground: 0.985 0 0;
+    --secondary: 0.96 0 0;
+    --secondary-foreground: 0.28 0.12 15;
+    --muted: 0.96 0 0;
+    --muted-foreground: 0.48 0 0;
+    --accent: 0.73 0.12 75;
+    --accent-foreground: 0.15 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.90 0 0;
+    --input: 0.90 0 0;
+    --ring: 0.28 0.12 15;
+    --chart-1: 0.28 0.12 15;
+    --chart-2: 0.73 0.12 75;
+    --chart-3: 0.48 0 0;
+    --chart-4: 0.35 0.13 15;
+    --chart-5: 0.55 0.11 72;
+    --sidebar: 0.28 0.12 15;
+    --sidebar-foreground: 0.985 0 0;
+    --sidebar-primary: 0.73 0.12 75;
+    --sidebar-primary-foreground: 0.15 0 0;
+    --sidebar-accent: 0.35 0.13 15;
+    --sidebar-accent-foreground: 0.985 0 0;
+    --sidebar-border: 0.35 0.13 15;
+    --sidebar-ring: 0.73 0.12 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .bank-heading {
+    font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+    @apply font-bold tracking-tight;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-20 px-4 md:px-8;
+  }
+
+  .container-bank {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-gold {
+    background-color: oklch(var(--bank-gold));
+    color: oklch(var(--bank-maroon-dark));
+    @apply font-semibold px-6 py-3 rounded-lg transition-all duration-200;
+  }
+
+  .btn-gold:hover {
+    background-color: oklch(var(--bank-gold-dark));
+    @apply shadow-lg;
+  }
+
+  .btn-maroon {
+    background-color: oklch(var(--bank-maroon));
+    color: white;
+    @apply font-semibold px-6 py-3 rounded-lg transition-all duration-200;
+  }
+
+  .btn-maroon:hover {
+    background-color: oklch(var(--bank-maroon-dark));
+    @apply shadow-lg;
+  }
+
+  .service-card {
+    @apply bg-white rounded-xl p-6 shadow-sm border border-gray-100 transition-all duration-300 cursor-pointer;
+  }
+
+  .service-card:hover {
+    @apply shadow-md -translate-y-1;
+    border-top: 3px solid oklch(var(--bank-maroon));
+  }
+
+  .stat-box {
+    @apply bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-white/20;
+  }
+
+  .news-card {
+    @apply bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 transition-all duration-300;
+  }
+
+  .news-card:hover {
+    @apply shadow-md -translate-y-0.5;
+  }
+
+  /* Scrolling announcement ticker */
+  @keyframes ticker-scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .announcement-ticker {
+    animation: ticker-scroll 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .announcement-ticker:hover {
+    animation-play-state: paused;
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+}
